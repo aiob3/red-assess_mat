@@ -3,9 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RED Innovations - Maturity Assessment</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Multi-Cloud FinOps Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Yanone+Kaffeesatz:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
     <script>
       tailwind.config = {
         darkMode: 'class',
@@ -31,7 +32,12 @@
                 card: '#252627',  // NEW DARK GREY CARD
                 text: '#FFFFFB',  // OFF WHITE
                 muted: '#787A7B'  // NEW GREY ACCENT
-              }
+              },
+              primary: "#ed1d23",
+              "background-light": "#f8f6f6",
+              "background-dark": "#221011",
+              "surface-dark": "#1F2226",
+              "surface-light": "#FFFFFF"
             },
             animation: {
               'fade-in': 'fadeIn 0.5s ease-out forwards',
@@ -52,19 +58,35 @@
                 '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-4px)' },
                 '20%, 40%, 60%, 80%': { transform: 'translateX(4px)' },
               }
+            },
+            borderRadius: {
+                DEFAULT: "0.25rem",
+                lg: "0.5rem",
+                xl: "0.75rem",
+                full: "9999px"
             }
           },
         },
       }
     </script>
     <style>
-      body {
-        background-color: #0C0D10;
-        color: #FFFFFB;
-      }
-      h1, h2, h3, h4, .font-display {
-        font-family: 'Yanone Kaffeesatz', sans-serif;
-      }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #221011; /* Default to dark mode background */
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        .neon-border {
+            box-shadow: 0 0 5px #ed1d23, 0 0 10px #ed1d23;
+        }
     </style>
   <script type="importmap">
 {
@@ -77,7 +99,8 @@
 }
 </script>
 </head>
-  <body>
+  <body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-200 min-h-screen font-sans transition-colors duration-300">
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>
